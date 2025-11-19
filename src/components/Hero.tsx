@@ -63,9 +63,10 @@ export default function Hero() {
         scrollTrigger: {
           trigger: containerRef.current!,
           start: "top top",
-          end: "+=600%",
-          scrub: true,
+          end: "+=500%",
+          scrub: 1,
           pin: true,
+          pinSpacing: true,
         },
       });
 
@@ -97,7 +98,7 @@ export default function Hero() {
             scale: 1.02,
             startAt:{
               x: -60,
-              rotate: -5,
+              rotate: -10,
               scale: 0.98,
               filter: "blur(6px)",
               opacity: 0
@@ -115,7 +116,7 @@ export default function Hero() {
             scale: 1.02,
             startAt:{
               x: 60,
-              rotate: 5,
+              rotate: 10,
               scale: 0.98,
               filter: "blur(6px)",
               opacity: 0
@@ -133,8 +134,38 @@ export default function Hero() {
           { opacity: 1, y: 0, x: 0, scale: 1, filter: "blur(0px)", duration: 0.9 },
           "rosemary"
         )
-        .to(leftTextRefs.current[1], { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.7 }, "rosemary+=0.1")
-        .to(rightTextRefs.current[1], { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.7 }, "rosemary+=0.2")
+        .to(leftTextRefs.current[1], { 
+          opacity: 1,
+          x: 0,
+          filter: "blur(0px)",
+          duration: 0.7,
+          rotate: 0,
+          ease: "power3.out",
+          scale: 1.02,
+          startAt:{ 
+            x: -60,
+            rotate: -10,
+            scale: 0.98,
+            filter: "blur(6px)",
+            opacity: 0
+          }
+         }, "rosemary+=0.1")
+        .to(rightTextRefs.current[1], {
+          opacity: 1,
+          x: 0,
+          filter: "blur(0px)",
+          duration: 0.7,
+          rotate: 0,
+          ease: "power3.out",
+          scale: 1.02,
+          startAt:{
+            x: 60,
+            rotate: 10,
+            scale: 0.98,
+            filter: "blur(6px)",
+            opacity: 0
+          }
+         }, "rosemary+=0.2")
         .addLabel("rosemary-out", ">+=0.8")
         .to([leftTextRefs.current[1], rightTextRefs.current[1]], { opacity: 0, x: (i) => (i === 0 ? -40 : 40), duration: 0.5 }, "rosemary-out")
         .to(plantRefs.current[1], { opacity: 0, y: -20, duration: 0.5 }, "rosemary-out");
@@ -147,7 +178,22 @@ export default function Hero() {
           { opacity: 1, y: 2, x: 0, scale: 1, filter: "blur(0px)", duration: 1.2},
           "thyme"
         )
-        .to(leftTextRefs.current[2], { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.7 }, "thyme+=0.1")
+        .to(leftTextRefs.current[2], {
+          opacity: 1,
+           x: 0,
+           filter: "blur(0px)",
+           duration: 0.7,
+            rotate: 0,
+            ease: "power3.out",
+            scale: 1.02,
+            startAt:{
+              x: -60,
+              rotate: -10,
+              scale: 0.98,
+              filter: "blur(6px)",
+              opacity: 0
+            }
+           }, "thyme+=0.1")
         .to(rightTextRefs.current[2], { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.7 }, "thyme+=0.2");
     }, containerRef);
 
@@ -250,7 +296,7 @@ export default function Hero() {
             {/* Plant 3: Thyme */}
             <div ref={(el) => setPlantRef(el, 2)} className="pointer-events-none absolute inset-0">
               <Image
-                src="/thime1.png"
+                src="/thime2.png"
                 alt="Thyme"
                 fill
                 sizes="(max-width: 768px) 90vw, (max-width: 1200px) 40vw, 520px"
