@@ -14,8 +14,7 @@ export default function Hero() {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const imageWrapRef = useRef<HTMLDivElement | null>(null);
   const plantRefs = useRef<HTMLDivElement[]>([]);
-  const leftTextRefs = useRef<HTMLDivElement[]>([]);
-  const rightTextRefs = useRef<HTMLDivElement[]>([]);
+  const textRefs = useRef<HTMLDivElement[]>([]); // Unified text blocks for each herb
   const welcomeRef = useRef<HTMLDivElement | null>(null);
 
   useLayoutEffect(() => {
@@ -23,7 +22,7 @@ export default function Hero() {
 
     const ctx = gsap.context(() => {
   // Initial state
-      gsap.set(imageWrapRef.current, { opacity: 0, y: 40 });
+      gsap.set(imageWrapRef.current, { opacity: 0, y: 40, scale: 0.92, x: 60, filter: "blur(6px)" });
   gsap.set(welcomeRef.current, { opacity: 0, y: 10 });
       // Plants hidden by default
       plantRefs.current.forEach((el, i) => {
@@ -36,14 +35,15 @@ export default function Hero() {
           filter: "blur(4px)",
         });
       });
-      // Left/Right texts hidden by default
-      leftTextRefs.current.forEach((el) => {
+      // Text blocks hidden by default
+      textRefs.current.forEach((el, i) => {
         if (!el) return;
-        gsap.set(el, { opacity: 0, x: -60, y: 0, filter: "blur(4px)" });
-      });
-      rightTextRefs.current.forEach((el) => {
-        if (!el) return;
-        gsap.set(el, { opacity: 0, x: 60, y: 0, filter: "blur(4px)" });
+        gsap.set(el, {
+          opacity: 0,
+          y: i === 0 ? -50 : 50,
+          filter: "blur(10px)",
+          scale: 0.96
+        });
       });
 
       // Animation 1: On Page Load
@@ -53,7 +53,11 @@ export default function Hero() {
         .to(imageWrapRef.current, {
           opacity: 1,
           y: 0,
-          duration: 0.9,
+          x: 0,
+          scale: 1,
+          filter: "blur(0px)",
+          duration: 1.0,
+          ease: "power3.out",
         })
         ;
 
@@ -88,42 +92,17 @@ export default function Hero() {
           { opacity: 1, y: 0, x: 0, scale: 1, filter: "blur(0px)", duration: 0.9 },
           "basil"
         )
-        .to(leftTextRefs.current[0], {
-           opacity: 1,
-            x: 0,
-            filter: "blur(0px)",
-            duration: 1.2,
-            rotate: 0,
-            ease: "power3.out",
-            scale: 1.02,
-            startAt:{
-              x: -60,
-              rotate: -10,
-              scale: 0.98,
-              filter: "blur(6px)",
-              opacity: 0
-
-            }
-
-             }, "basil+=0.1")
-        .to(rightTextRefs.current[0], {
-           opacity: 1,
-            x: 0,
-            filter: "blur(0px)",
-            duration: 0.7,
-            rotate: 0,
-            ease: "power3.out",
-            scale: 1.02,
-            startAt:{
-              x: 60,
-              rotate: 10,
-              scale: 0.98,
-              filter: "blur(6px)",
-              opacity: 0
-            }
-             }, "basil+=0.2")
+        .to(textRefs.current[0], {
+          opacity: 1,
+          y: 0,
+          filter: "blur(0px)",
+          duration: 1.0,
+          ease: "power3.out",
+          scale: 1,
+          startAt: { y: -60, scale: 0.94, filter: "blur(12px)", opacity: 0 }
+        }, "basil+=0.1")
         .addLabel("basil-out", ">+=0.8")
-        .to([leftTextRefs.current[0], rightTextRefs.current[0]], { opacity: 0, x: (i) => (i === 0 ? -40 : 40), duration: 0.5 }, "basil-out")
+        .to(textRefs.current[0], { opacity: 0, y: -30, duration: 0.5 }, "basil-out")
         .to(plantRefs.current[0], { opacity: 0, y: -20, duration: 0.5 }, "basil-out");
 
       // Segment 2: Rosemary in -> out (with texts)
@@ -134,40 +113,17 @@ export default function Hero() {
           { opacity: 1, y: 0, x: 0, scale: 1, filter: "blur(0px)", duration: 0.9 },
           "rosemary"
         )
-        .to(leftTextRefs.current[1], { 
+        .to(textRefs.current[1], {
           opacity: 1,
-          x: 0,
+          y: 0,
           filter: "blur(0px)",
-          duration: 0.7,
-          rotate: 0,
+          duration: 0.9,
           ease: "power3.out",
-          scale: 1.02,
-          startAt:{ 
-            x: -60,
-            rotate: -10,
-            scale: 0.98,
-            filter: "blur(6px)",
-            opacity: 0
-          }
-         }, "rosemary+=0.1")
-        .to(rightTextRefs.current[1], {
-          opacity: 1,
-          x: 0,
-          filter: "blur(0px)",
-          duration: 0.7,
-          rotate: 0,
-          ease: "power3.out",
-          scale: 1.02,
-          startAt:{
-            x: 60,
-            rotate: 10,
-            scale: 0.98,
-            filter: "blur(6px)",
-            opacity: 0
-          }
-         }, "rosemary+=0.2")
+          scale: 1,
+          startAt: { y: 60, scale: 0.94, filter: "blur(12px)", opacity: 0 }
+        }, "rosemary+=0.1")
         .addLabel("rosemary-out", ">+=0.8")
-        .to([leftTextRefs.current[1], rightTextRefs.current[1]], { opacity: 0, x: (i) => (i === 0 ? -40 : 40), duration: 0.5 }, "rosemary-out")
+        .to(textRefs.current[1], { opacity: 0, y: 30, duration: 0.5 }, "rosemary-out")
         .to(plantRefs.current[1], { opacity: 0, y: -20, duration: 0.5 }, "rosemary-out");
 
       // Segment 3: Thyme in -> end (with texts)
@@ -178,23 +134,15 @@ export default function Hero() {
           { opacity: 1, y: 2, x: 0, scale: 1, filter: "blur(0px)", duration: 1.2},
           "thyme"
         )
-        .to(leftTextRefs.current[2], {
+        .to(textRefs.current[2], {
           opacity: 1,
-           x: 0,
-           filter: "blur(0px)",
-           duration: 0.7,
-            rotate: 0,
-            ease: "power3.out",
-            scale: 1.02,
-            startAt:{
-              x: -60,
-              rotate: -10,
-              scale: 0.98,
-              filter: "blur(6px)",
-              opacity: 0
-            }
-           }, "thyme+=0.1")
-        .to(rightTextRefs.current[2], { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.7 }, "thyme+=0.2");
+          y: 0,
+          filter: "blur(0px)",
+          duration: 1.0,
+          ease: "power3.out",
+          scale: 1,
+          startAt: { y: 60, scale: 0.94, filter: "blur(12px)", opacity: 0 }
+        }, "thyme+=0.1");
     }, containerRef);
 
     return () => ctx.revert();
@@ -205,13 +153,9 @@ export default function Hero() {
     if (!el) return;
     plantRefs.current[index] = el;
   };
-  const setLeftTextRef = (el: HTMLDivElement | null, index: number) => {
+  const setTextRef = (el: HTMLDivElement | null, index: number) => {
     if (!el) return;
-    leftTextRefs.current[index] = el;
-  };
-  const setRightTextRef = (el: HTMLDivElement | null, index: number) => {
-    if (!el) return;
-    rightTextRefs.current[index] = el;
+    textRefs.current[index] = el;
   };
 
   return (
@@ -240,34 +184,42 @@ export default function Hero() {
         </div>
  
 
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 md:grid-cols-[1fr_minmax(280px,520px)_1fr] items-center gap-8 px-6 py-8 lg:px-10">
-        {/* Left Text Column */}
-        <div className="relative min-h-[220px] md:h-full">
-          {/* Basil text - left */}
-          <div ref={(el) => setLeftTextRef(el, 0)} className="absolute inset-0 flex items-center justify-end p-4">
-            <div className="max-w-sm text-right">
-              <h2 className="text-6xl sm:text-6xl font-bold bg-gradient-to-b from-emerald-700 to-emerald-500 bg-clip-text text-transparent">Basil</h2>
-              <p className="mt-2 text-sm sm:text-base text-slate-600">Vibrant, aromatic leaves perfect for fresh green aesthetics.</p>
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 md:grid-cols-[minmax(360px,1fr)_minmax(280px,520px)] items-center gap-10 px-6 py-12 lg:px-12">
+        {/* Left Grid cleaned (no overlapping absolute elements) */}
+        <div className="w-full">
+          <div className="grid grid-cols-2 gap-8">
+            {/* Top Center (Basil) */}
+            <div className="col-span-2 flex justify-center">
+              <div ref={(el) => setTextRef(el, 0)} className="w-full max-w-lg p-4 text-center">
+                <h2 className="text-5xl sm:text-6xl font-bold bg-gradient-to-b from-emerald-700 to-emerald-500 bg-clip-text text-transparent">Basil</h2>
+                <p className="mt-3 text-sm sm:text-base text-slate-600 max-w-md mx-auto">Vibrant, aromatic leaves perfect for fresh green aesthetics.</p>
+                <p className="mt-4 text-xs uppercase tracking-wide text-emerald-600/80">Fresh & Bright</p>
+                <p className="mt-2 text-xs sm:text-sm text-slate-600 max-w-sm mx-auto">Soft highlights and rounded contours. Ideal for airy, minimal layouts.</p>
+              </div>
             </div>
-          </div>
-          {/* Rosemary text - left */}
-          <div ref={(el) => setLeftTextRef(el, 1)} className="absolute inset-0 flex items-center justify-end p-4">
-            <div className="max-w-sm text-right">
-              <h2 className="text-6xl sm:text-6xl font-semibold bg-gradient-to-b from-emerald-700 to-emerald-500 bg-clip-text text-transparent">Rosemary</h2>
-              <p className="mt-2 text-sm sm:text-base text-slate-600">Earthy sprigs with a bold silhouette and clean geometry.</p>
+            {/* Bottom Left (Rosemary) */}
+            <div className="flex justify-start">
+              <div ref={(el) => setTextRef(el, 1)} className="w-full max-w-sm p-4 text-left">
+                <h2 className="text-4xl sm:text-5xl font-semibold bg-gradient-to-b from-emerald-700 to-emerald-500 bg-clip-text text-transparent">Rosemary</h2>
+                <p className="mt-2 text-sm text-slate-600">Earthy sprigs with a bold silhouette and clean geometry.</p>
+                <p className="mt-4 text-xs uppercase tracking-wide text-emerald-600/80">Sharp & Structured</p>
+                <p className="mt-2 text-xs sm:text-sm text-slate-600">Crisp lines with confident presence. Great for contrast and balance.</p>
+              </div>
             </div>
-          </div>
-          {/* Thyme text - left */}
-          <div ref={(el) => setLeftTextRef(el, 2)} className="absolute inset-0 flex items-center justify-end p-4">
-            <div className="max-w-sm text-right">
-              <h2 className="text-6xl sm:text-6xl font-semibold bg-gradient-to-b from-emerald-700 to-emerald-500 bg-clip-text text-transparent">Thyme</h2>
-              <p className="mt-2 text-sm sm:text-base text-slate-600">Delicate clusters adding fine-grain detail and motion depth.</p>
+            {/* Bottom Right (Thyme) */}
+            <div className="flex justify-end">
+              <div ref={(el) => setTextRef(el, 2)} className="w-full max-w-sm p-4 text-right">
+                <h2 className="text-4xl sm:text-5xl font-semibold bg-gradient-to-b from-emerald-700 to-emerald-500 bg-clip-text text-transparent">Thyme</h2>
+                <p className="mt-2 text-sm text-slate-600">Delicate clusters adding fine-grain detail and motion depth.</p>
+                <p className="mt-4 text-xs uppercase tracking-wide text-emerald-600/80">Fine & Textural</p>
+                <p className="mt-2 text-xs sm:text-sm text-slate-600">Micro-movements and subtle layers bring scenes to life.</p>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Center: Image Stack */}
-        <div className="relative mx-auto aspect-[4/5] w-full max-w-[520px] select-none">
+        {/* Right: Image Stack */}
+        <div className="relative ml-auto aspect-[4/5] w-full max-w-[520px] select-none">
           {/* Image stack wrapper for parallax and sequences */}
           <div ref={imageWrapRef} className="relative h-full w-full">
             {/* Plant 1: Basil */}
@@ -309,30 +261,7 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Right Text Column */}
-        <div className="relative min-h-[220px] md:h-full">
-          {/* Basil text - right */}
-          <div ref={(el) => setRightTextRef(el, 0)} className="absolute inset-0 flex items-center justify-start p-4">
-            <div className="max-w-sm">
-              <p className="text-sm uppercase tracking-wide text-emerald-600/80">Fresh & Bright</p>
-              <p className="mt-2 text-sm sm:text-base text-slate-600">Soft highlights and rounded contours. Ideal for airy, minimal layouts.</p>
-            </div>
-          </div>
-          {/* Rosemary text - right */}
-          <div ref={(el) => setRightTextRef(el, 1)} className="absolute inset-0 flex items-center justify-start p-4">
-            <div className="max-w-sm">
-              <p className="text-sm uppercase tracking-wide text-emerald-600/80">Sharp & Structured</p>
-              <p className="mt-2 text-sm sm:text-base text-slate-600">Crisp lines with confident presence. Great for contrast and balance.</p>
-            </div>
-          </div>
-          {/* Thyme text - right */}
-          <div ref={(el) => setRightTextRef(el, 2)} className="absolute inset-0 flex items-center justify-start p-4">
-            <div className="max-w-sm">
-              <p className="text-sm uppercase tracking-wide text-emerald-600/80">Fine & Textural</p>
-              <p className="mt-2 text-sm sm:text-base text-slate-600">Micro-movements and subtle layers bring scenes to life.</p>
-            </div>
-          </div>
-        </div>
+        {/* Right text column removed; descriptors integrated in left grid */}
       </div>
 
       {/* Background decoration */}
